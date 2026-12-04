@@ -6522,9 +6522,15 @@ function openCapability(kind){
 async function openSessions(){
   openSheet(sheetHead('会话') + '<div class="note">读取中…</div>')
   var d
-  try { d = await (await fetch('/taskwatch/chat/sessions', { cache:'no-store' })).json() }
-  catch (e) { openSheet(sheetHead('会话') + '<div class="note">读取失败：' + esc(e.message) + '</div>'); bindSheetClose(); return }
-  if (d && d.error) { openSheet(sheetHead('会话') + '<div class="note">读取失败：' + esc(d.error) + '</div>'); bindSheetClose(); return }
+  // v1.10.4：服务端在后台重建列表时会先回 { reading:true } —— 一次全量读要 6~33 秒，
+  // 不能让人干等在那条请求上。这不是"空列表"，是"还没读完"：隔一秒再问，最多等 20 秒。
+  for (var tries = 0; ; tries++) {
+    try { d = await (await fetch('/taskwatch/chat/sessions', { cache:'no-store' })).json() }
+    catch (e) { openSheet(sheetHead('会话') + '<div class="note">读取失败：' + esc(e.message) + '</div>'); bindSheetClose(); return }
+    if (d && d.error) { openSheet(sheetHead('会话') + '<div class="note">读取失败：' + esc(d.error) + '</div>'); bindSheetClose(); return }
+    if (!(d && d.reading) || tries >= 20) break
+    await new Promise(function (r) { setTimeout(r, 1000) })
+  }
   S.sessions = (d && d.sessions) || []
   var rootSessions = S.sessions.filter(function(s){ return !isSubSession(s) })
   var agents = subagentEntries()
