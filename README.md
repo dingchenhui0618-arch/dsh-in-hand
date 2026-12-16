@@ -3,12 +3,6 @@
 [English](README.en.md) · 简体中文
 
 <p align="center">
-  <img src="docs/assets/hero-zh.webp" width="100%" alt="左边是电脑端的 DSH 桌面：左侧栏、一段对话与「待批准」卡；右边是手机端的掌上 DSH 新会话：鲸鱼标、「在这里跟我说话就行」、三个建议问题与底部输入框">
-</p>
-
-<p align="center">左边电脑、右边手机：同一个 DSH。手机上随时开口，要你批准的也在这里点掉。</p>
-
-<p align="center">
   <a href="https://github.com/dingchenhui0618-arch/dsh-in-hand/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/dingchenhui0618-arch/dsh-in-hand?display_name=tag&amp;sort=semver&amp;label=&amp;style=flat-square&amp;color=2ea44f"></a>
   <img alt="形态：网页，不用装 App" src="https://img.shields.io/badge/%E5%BD%A2%E6%80%81-%E7%BD%91%E9%A1%B5%C2%B7%E4%B8%8D%E7%94%A8%E8%A3%85_App-2ea44f?style=flat-square">
   <img alt="平台：iOS Safari 与 Android Chrome" src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-iOS_%C2%B7_Android-0071e3?style=flat-square">
@@ -19,6 +13,14 @@
   <a href="LICENSE"><img alt="许可证 Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square"></a>
 </p>
 
+<p align="center">
+  把桌面上的 DSH 会话搬进手机浏览器：看着它跑、替它按一次「批准」、回它一个问题 —— 不用装 App。
+</p>
+
+https://github.com/user-attachments/assets/387ffe91-c94d-4e78-86e9-51b52213d25e
+
+<p align="center"><em>45 秒品牌片《深海回声》。片中的手机画面取自仓库里的 <a href="docs/demo.html">演示页</a>（脱敏示例数据与模拟响应），再叠加一层模拟的 iOS 外壳，不是真机录屏。</em></p>
+
 | 项目 | 说明 |
 |---|---|
 | 形态 | 一个网页（`/taskwatch`），不装 App、不上架商店 |
@@ -28,17 +30,21 @@
 | 公网访问 | 自带中继：不用公网 IP、路由器不做端口映射 |
 | 授权 | 桌面侧栏「手机配对」扫一下二维码即可接入；也可以用 6 位配对码手输。一机一码，可随时吊销 |
 
-<p align="center">
-  <img src="docs/assets/flow-approve.gif" width="240" alt="首页的「待批准」卡片：点「批准一次」，在二次确认里点「允许一次」，卡片变成「已提交 · 允许一次」">
-  <img src="docs/assets/flow-sessions.gif" width="240" alt="点左上角 ☰ 打开抽屉：工作台与操作在前，往下滑到会话列表，点一条进对话">
-  <img src="docs/assets/flow-theme.gif" width="240" alt="在抽屉里把字号调到「大」，再点「切换到暗色」，回到暗色首页">
-</p>
-
-<p align="center">左：待批准一次点掉 · 中：抽屉里挑会话 · 右：字号与明暗</p>
-
 它是 **DSH（DeepSeek Harness）的一个插件**，把桌面上的 agent 会话搬进手机浏览器：看着它跑、替它按一次「批准」、回它一个问题，不用装 App。插件只在自己的 DSH 里多开一个窄页面 `/taskwatch`；手机就近走局域网，人在外面走你自己搭的中继。它**不是**云服务，**不是**原生 App，也**不会**把你的文件传到第三方。
 
-[上手](#30-秒上手) · [界面](#界面) · [能力](#能力) · [手机怎么进来](#手机怎么进来) · [手机配对](#手机配对) · [安装](#安装) · [配置](#配置) · [安全边界](#安全边界) · [已知限制](#已知限制) · [文档](#文档)
+<p align="center">
+  <a href="#30-秒上手">上手</a> ·
+  <a href="#界面">界面</a> ·
+  <a href="#能力">能力</a> ·
+  <a href="#手机怎么进来">手机怎么进来</a> ·
+  <a href="#手机配对">手机配对</a> ·
+  <a href="#安装">安装</a> ·
+  <a href="#配置">配置</a> ·
+  <a href="#安全边界">安全边界</a> ·
+  <a href="#已知限制">已知限制</a> ·
+  <a href="#文档">文档</a>
+</p>
+
 ## 30 秒上手
 
 1. **装插件**（在跑 DSH 的那台电脑上）：`dsh plugin --profile web add dsh-in-hand`
@@ -49,7 +55,21 @@
 
 ## 界面
 
-上面三段 GIF 是首页、抽屉与明暗切换；下面这张静态图看信息层次，再往下是 v1.10.0 的运行条：
+<p align="center">
+  <img src="docs/assets/hero-zh.webp" width="100%" alt="左边是电脑端的 DSH 桌面：左侧栏、一段对话与「待批准」卡；右边是手机端的掌上 DSH 新会话：鲸鱼标、「在这里跟我说话就行」、三个建议问题与底部输入框">
+</p>
+
+<p align="center"><em>左边电脑、右边手机：同一个 DSH。手机上随时开口，要你批准的也在这里点掉。</em></p>
+
+<p align="center">
+  <img src="docs/assets/flow-approve.gif" width="240" alt="首页的「待批准」卡片：点「批准一次」，在二次确认里点「允许一次」，卡片变成「已提交 · 允许一次」">
+  <img src="docs/assets/flow-sessions.gif" width="240" alt="点左上角 ☰ 打开抽屉：工作台与操作在前，往下滑到会话列表，点一条进对话">
+  <img src="docs/assets/flow-theme.gif" width="240" alt="在抽屉里把字号调到「大」，再点「切换到暗色」，回到暗色首页">
+</p>
+
+<p align="center"><em>左：首页上点掉一次待批准 · 中：抽屉里挑一条会话 · 右：调字号与切明暗。</em></p>
+
+下面这张静态图看信息层次，再往下是 v1.10.0 的运行条：
 
 <p align="center">
   <img src="docs/screenshots/current/home-pending.png" width="300" alt="手机端首页：品牌行「待批准 3 · 在跑 3」、高危待批准卡、在跑区与底部输入框">
@@ -101,10 +121,10 @@
 
 侧边栏的第二条入口，只干一件事：**把手机接进来**。
 
-| | |
+| 中继就在这台电脑上 | 中继在服务器上、本机探不到 |
 |---|---|
 | <img src="docs/screenshots/current/pair-panel.png" width="380" alt="桌面侧栏的手机配对面板：一张实时二维码、6 位码兜底、最近用过的设备与撤销"> | <img src="docs/screenshots/current/pair-panel-remote.png" width="380" alt="中继不在本机时，远端那张码下面直说前提：两边同一个票据密钥、中继不低于 v1.1.0"> |
-| 中继就在这台电脑上：扫这张，什么都不用输。 | 中继在服务器上、本机探不到：码下面直说前提（状态图为构造，域名换成示例）。 |
+| 扫这张，什么都不用输。 | 码下面直说前提（状态图为构造，域名换成示例）。 |
 
 - **扫一扫**：二维码 60 秒一换。里面装的不是 6 位码，而是一张**一次性换路票据**（v3、受众 `remote`、60 秒、用后即焚）拼在局域网入口地址后面：手机相机扫到 → 中继当场兑换 → 种下 30 天 cookie → 跳回 `/taskwatch`，全程不用输入任何东西。
 - **6 位码兜底**：摄像头坏了、隔着屏幕拍不清就手输。面板把中继的取码端点转一手（那个端点只认 `127.0.0.1`），把码显示在这里。
@@ -116,8 +136,6 @@
 **中继单独跑在服务器上时**（[`docs/deploy/`](docs/deploy/README.md) 那套），扫码也能用，但要多做两件事：服务器那份中继 ≥ **v1.1.0**（它才认 v3 票），并且和这台电脑用**同一个**票据密钥（装的时候给 `--ticket-secret-file`，或把值写进 `/etc/taskwatch-relay/env` 的 `TASKWATCH_TICKET_SECRET=`）。没做这两件事时：取码会失败并直说「中继没在这台电脑上运行」；扫码能签出票，但服务器那边兑不掉，手机落在配对页 —— 这时用 6 位码那条老路（`ssh -N -L 13099:127.0.0.1:3099 root@你的服务器`，再开 `http://127.0.0.1:13099/taskwatch/pair`）。
 
 **远端要能动手，中继得是 v1.2.0**：1.1.0 只转发「读取 + 发消息 + 传文件」，所以在手机上点**批准 / 回答 / 重排队列 / 撤销设备 / 配通知**会 404。1.2.0 把白名单补成 35 条，并在 `/taskwatch/lan.json` 里声明能力；插件据此判断，旧中继上会直接把「需要 1.2.0」写在卡片上，而不是留一个按了没反应的按钮。
-
-*(右图的中继状态是构造的、域名换成了示例域名；面板组件、二维码与其余字段都来自真实宿主。)*
 
 ## 安装
 
@@ -165,6 +183,10 @@ dsh plugin --profile web add dsh-in-hand
 - **不记命令全文。** 审批审计只有 `{at, session, toolName, outcome, by, risk, reason?}`（`reason` 截到 120 字）；提问审计不记选了哪一项、也不记自定义回答原文。
 - **文件一次一个。** `/taskwatch/file` 只服务本会话消息里引用过的**单个文件**（≤50 MB），不支持目录列举、通配、父目录访问，符号链接逃逸被拒。
 - **票据密钥在 `~/.dsh/taskwatch-ticket.key`**，只给当前用户读，绝不进任何仓库；轮换它只作废未兑换的票，不影响已发的 30 天 cookie。
+
+| <img src="docs/screenshots/current/risk-card.png" width="300" alt="手机上的高危卡：红色徽标、工具与原因、确认按钮"> | <img src="docs/screenshots/current/approval-card.png" width="300" alt="手机上的普通批准卡：批准一次 / 拒绝，带倒计时"> |
+|---|---|
+| 高危请求：卡片先把要动什么、为什么说清楚，再让你确认。 | 普通批准：一次决定、一个倒计时，超时或桌面先处理就交还桌面。 |
 
 ## 已知限制
 
