@@ -19,7 +19,7 @@
 
 https://github.com/user-attachments/assets/387ffe91-c94d-4e78-86e9-51b52213d25e
 
-<p align="center"><em>45 秒品牌片《深海回声》。片中的手机画面取自仓库里的 <a href="docs/demo.html">演示页</a>（脱敏示例数据与模拟响应），再叠加一层模拟的 iOS 外壳，不是真机录屏。</em></p>
+<p><em>45 秒品牌片《深海回声》。片中的手机画面取自仓库里的 <a href="docs/demo.html">演示页</a>（脱敏示例数据与模拟响应），再叠加一层模拟的 iOS 外壳，不是真机录屏。</em></p>
 
 | 项目 | 说明 |
 |---|---|

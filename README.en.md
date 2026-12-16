@@ -19,7 +19,7 @@ English · [简体中文](README.md)
 
 https://github.com/user-attachments/assets/387ffe91-c94d-4e78-86e9-51b52213d25e
 
-<p align="center"><em>The 45-second brand film, Deep Signal. The phone footage in it comes from the repo's <a href="docs/demo.html">demo page</a> (redacted sample data and simulated responses) with a simulated iOS shell on top — it is not a real device capture.</em></p>
+<p><em>The 45-second brand film, Deep Signal. The phone footage in it comes from the repo's <a href="docs/demo.html">demo page</a> (redacted sample data and simulated responses) with a simulated iOS shell on top — it is not a real device capture.</em></p>
 
 | Item | What it means |
 |---|---|
